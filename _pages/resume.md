@@ -13,7 +13,7 @@ h_max: 2
 ---
 
 <!-- <div class="download-button">
-    <a href="/assets/files/JalPanchal_Resume_Dec2026.pdf" class="btn btn--primary btn--large"><i class="fas fa-download"></i> Download PDF Resume</a>
+    <a href="/assets/files/JalPanchal_Resume_Mar2025.pdf" class="btn btn--primary btn--large"><i class="fas fa-download"></i> Download PDF Resume</a>
 </div> -->
 
 <div class="download-button"><a href="/assets/files/JalPanchal_Resume_Dec2026.pdf" class="tag">Download Resume</a></div>
@@ -393,8 +393,41 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
     const activeRole = document.getElementById(`role-${companyId}-${roleId}`);
     if (activeRole) activeRole.classList.add('active-role');
 
+    document.querySelectorAll('.experience-container:not(#skills-container) .company-item').forEach(company => {
+      company.classList.toggle('active', company.id === `company-${companyId}`);
+    });
+  }
 
- 
+  function toggleDetails(id) {
+    const details = document.getElementById(id);
+    const icon = details.previousElementSibling.querySelector(".toggle-icon");
+
+    if (details.classList.contains("hidden")) {
+      details.classList.remove("hidden");
+      icon.textContent = "−";
+    } else {
+      details.classList.add("hidden");
+      icon.textContent = "+";
+    }
+  }
+
+  function showSkills(index) {
+    const skillSections = document.querySelectorAll('#skills-container .experience-item');
+    skillSections.forEach(section => section.classList.remove('active'));
+
+    const skillTabs = document.querySelectorAll('#skills-container .company-item');
+    skillTabs.forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById(`skill-tab-${index}`).classList.add('active');
+    document.getElementById(`skills-${index}`).classList.add('active');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    showExperience(1);
+    showSkills(1);
+  });
+</script>
+
 <!-- Styles for the component -->
 <style>
 .experience-container {
@@ -407,18 +440,18 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
   padding: 0;
 }
 
-.company-item{
+.company-item {
   margin-bottom: 15px;
   cursor: pointer;
-  color:rgb(180, 180, 180);
+  color: rgb(180, 180, 180);
   font-weight: 600;
 }
 .company-item:hover {
-  color:rgb(80, 80, 80);
+  color: rgb(80, 80, 80);
 }
 
 .company-item.active {
-  color:rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
   border-left: 3px solid rgb(0, 0, 0);
   padding-left: 10px;
 }
@@ -431,18 +464,18 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
 }
 
 .role-list li {
-  color:rgb(180, 180, 180);
+  color: rgb(180, 180, 180);
   cursor: pointer;
   margin-bottom: 5px;
 }
 
 .role-list li.active-role {
-  color:rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
   font-weight: bold;
 }
 
 .role-list li:hover {
-  color:rgb(80, 80, 80);
+  color: rgb(80, 80, 80);
 }
 
 .experience-details {
@@ -457,7 +490,6 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
   display: block;
 }
 
-
 /* Expandable Section Styles */
 .education-section {
   margin-bottom: 1.5rem;
@@ -468,7 +500,7 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
   justify-content: space-between;
   width: 100%;
   padding: 0.75rem 1rem;
-  background-color:rgb(255, 255, 255);
+  background-color: rgb(255, 255, 255);
   border: 1px solid #ddd;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -478,12 +510,12 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
 }
 
 .expand-toggle:hover {
-  background-color:rgb(244, 244, 244);
+  background-color: rgb(244, 244, 244);
 }
 
 .details {
   padding: 1rem;
-  background-color:rgb(255, 253, 253);
+  background-color: rgb(255, 253, 253);
   border: 2px solid #bbb;
   border-radius: 0 0 0.5rem 0.5rem;
 }
@@ -541,43 +573,41 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
 }
 
 .section-tags {
-  display:flex;
+  display: flex;
   flex-wrap: wrap;
-  /* display: grid; */
-  /* grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); */
-  /* gap: 8px 12px; */
   gap: 10px;
   margin-top: 1rem;
   justify-content: center;
   z-index: 2;
   opacity: 1;
-  
-  .tag {
-    background-color: #ffffff;
-    color: #333333;
-    padding: 0.2em 0.8em;
-    border-radius: 7px;
-    font-size: 0.8em;
-    font-weight: 600;
-    text-transform: capitalize;
-    cursor: pointer;
-    border: 1px solid #d2dbe1;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-    text-decoration: none;
+}
 
-    /* &:hover {
-      background-color: #6a6b6d;
-      border-color: #bbc4cb;
-      color : #ffffff;
-      text-decoration: none;
-    }
+.section-tags .tag {
+  background-color: #ffffff;
+  color: #333333;
+  padding: 0.2em 0.8em;
+  border-radius: 7px;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  border: 1px solid #d2dbe1;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  text-decoration: none;
+}
 
-    &.active {
-      background-color: #444;
-      color: #ffffff;
-      border-color: #444;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    } */
-  }
+.section-tags .tag:hover {
+  background-color: #6a6b6d;
+  border-color: #bbc4cb;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.section-tags .tag.active {
+  background-color: #444;
+  color: #ffffff;
+  border-color: #444;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 </style>
+```[cite: 4]
