@@ -610,4 +610,3 @@ Physiological signal processing and applied ML scientist with 7+ years of experi
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 </style>
-```[cite: 4]
